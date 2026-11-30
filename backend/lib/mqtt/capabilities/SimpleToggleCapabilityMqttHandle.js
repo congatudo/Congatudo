@@ -77,10 +77,12 @@ class SimpleToggleCapabilityMqttHandle extends CapabilityMqttHandle {
 
 const CAPABILITIES_TO_FRIENDLY_NAME_MAPPING = {
     [capabilities.KeyLockCapability.TYPE]: "Lock keys",
+    [capabilities.CarpetModeControlCapability.TYPE]: "Carpet Mode",
 };
 
 const CAPABILITIES_TO_ICON_MAPPING = {
     [capabilities.KeyLockCapability.TYPE]: "mdi:lock",
+    [capabilities.CarpetModeControlCapability.TYPE]: "mdi:access-point",
 };
 
 module.exports = SimpleToggleCapabilityMqttHandle;
