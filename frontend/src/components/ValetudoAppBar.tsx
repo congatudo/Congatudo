@@ -93,7 +93,6 @@ const menuTree: Array<MenuEntry | MenuSubEntry | MenuSubheader> = [
             capabilities: [
                 Capability.ConsumableMonitoring,
                 Capability.ManualControl,
-                Capability.HighResolutionManualControl,
                 Capability.TotalStatistics
             ],
             type: "anyof"
