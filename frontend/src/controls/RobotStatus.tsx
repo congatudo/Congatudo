@@ -5,7 +5,6 @@ import {
     styled,
     Typography,
 } from "@mui/material";
-import { green, red, yellow } from "@mui/material/colors";
 import React from "react";
 import {
     RobotAttributeClass,
@@ -14,12 +13,7 @@ import {
 } from "../api";
 import {RobotMonochromeIcon} from "../components/CustomIcons";
 import ControlsCard from "./ControlsCard";
-
-const batteryLevelColors = {
-    red: red[500],
-    yellow: yellow[700],
-    green: green[500],
-};
+import {useValetudoColorsInverse} from "../hooks/useValetudoColors";
 
 const getBatteryColor = (level: number): "red" | "yellow" | "green" => {
     if (level > 60) {
@@ -33,7 +27,7 @@ const getBatteryColor = (level: number): "red" | "yellow" | "green" => {
     return "red";
 };
 
-const BatteryProgress = styled(LinearProgress)(({ theme, value }) => {
+const BatteryProgress = styled(LinearProgress)(({ theme }) => {
     return {
         marginTop: -theme.spacing(1),
         borderRadius: theme.shape.borderRadius,
@@ -41,13 +35,11 @@ const BatteryProgress = styled(LinearProgress)(({ theme, value }) => {
             backgroundColor:
                 theme.palette.grey[theme.palette.mode === "light" ? 200 : 700],
         },
-        [`& .${linearProgressClasses.bar}`]: {
-            backgroundColor: getBatteryColor(value ?? 0),
-        },
     };
 });
 
 const RobotStatus = (): React.ReactElement => {
+    const palette = useValetudoColorsInverse();
     const {
         data: status,
         isPending: isStatusPending,
@@ -91,25 +83,35 @@ const RobotStatus = (): React.ReactElement => {
         }
 
         return batteries.map((battery, index) => {
+            const batteryColor = palette[getBatteryColor(battery.level)];
+
             return (
                 <Grid item container direction="column" key={index}>
                     <Grid item>
                         <Typography
                             variant="overline"
                             style={{
-                                color: batteryLevelColors[getBatteryColor(battery.level)],
+                                color: batteryColor,
                             }}
                         >
                             Battery{batteries.length > 1 ? ` ${index+1}`: ""}: {Math.round(battery.level)}%
                         </Typography>
                     </Grid>
                     <Grid item sx={{ flexGrow: 1, minHeight: "1rem"}}>
-                        <BatteryProgress value={battery.level} variant="determinate" />
+                        <BatteryProgress
+                            value={battery.level}
+                            variant="determinate"
+                            sx={{
+                                [`& .${linearProgressClasses.bar}`]: {
+                                    backgroundColor: batteryColor,
+                                },
+                            }}
+                        />
                     </Grid>
                 </Grid>
             );
         });
-    }, [batteries, isBatteryError]);
+    }, [batteries, isBatteryError, palette]);
 
     return (
         <ControlsCard

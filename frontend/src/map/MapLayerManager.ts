@@ -1,6 +1,7 @@
 import {RawMapData} from "../api";
 import {Theme} from "@mui/material";
 import {adjustColorBrightness} from "../utils";
+import {lightPalette, darkPalette} from "../colors";
 import {RGBColor, LayerColors, PROCESS_LAYERS} from "./MapLayerManagerUtils";
 
 function hexToRgb(hex: string) : RGBColor {
@@ -54,23 +55,27 @@ export class MapLayerManager {
         this.ctx = this.canvas.getContext("2d")!;
 
         this.colors = {
-            floor:"#0076ff",
+            floor: lightPalette.blue,
             wall: "#333333",
             segments: [
-                "#19A1A1",
-                "#7AC037",
-                "#DF5618",
-                "#F7C841",
-                "#9966CC" // "fallback" color
+                lightPalette.teal,
+                lightPalette.green,
+                lightPalette.red,
+                lightPalette.yellow,
+                lightPalette.purple // "fallback" color
             ]
         };
 
         this.darkColors = {
-            floor: hexToRgb(adjustColorBrightness(this.colors.floor, -20)),
+            floor: hexToRgb(darkPalette.blue),
             wall: hexToRgb(this.colors.wall),
-            segments: this.colors.segments.map((e) => {
-                return hexToRgb(adjustColorBrightness(e, -20));
-            })
+            segments: [
+                darkPalette.teal,
+                darkPalette.green,
+                darkPalette.red,
+                darkPalette.yellow,
+                darkPalette.purple
+            ].map(hexToRgb)
         };
         this.darkBackgroundColors = {
             floor: hexToRgb(adjustColorBrightness(this.colors.floor, -50)),
