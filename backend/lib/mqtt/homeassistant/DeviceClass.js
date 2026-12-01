@@ -11,6 +11,7 @@ const DeviceClass = Object.freeze({
     TIMESTAMP: "timestamp",
     APPARENT_POWER: "apparent_power",
     AQI: "aqi",
+    AREA: "area",
     ATMOSPHERIC_PRESSURE: "atmospheric_pressure",
     BATTERY: "battery",
     CO: "carbon_monoxide",

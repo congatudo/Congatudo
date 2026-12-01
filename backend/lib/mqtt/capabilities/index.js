@@ -1,6 +1,7 @@
 module.exports = {
     BasicControlCapabilityMqttHandle: require("./BasicControlCapabilityMqttHandle"),
     CapabilityMqttHandle: require("./CapabilityMqttHandle"),
+    CarpetModeControlCapabilityMqttHandle: require("./CarpetModeControlCapabilityMqttHandle"),
     ConsumableMonitoringCapabilityMqttHandle: require("./ConsumableMonitoringCapabilityMqttHandle"),
     CurrentStatisticsCapabilityMqttHandle: require("./CurrentStatisticsCapabilityMqttHandle"),
     GoToLocationCapabilityMqttHandle: require("./GoToLocationCapabilityMqttHandle"),

@@ -56,6 +56,13 @@ class VacuumHassComponent extends HassComponent {
             result["supported_features"].push("locate");
         }
 
+        if (this.robot.hasCapability(capabilities.MapSegmentationCapability.TYPE)) {
+            result["clean_segments_command_topic"] = this.hass.controller.hassAnchorProvider.getTopicReference(
+                HassAnchor.REFERENCE.CLEAN_SEGMENT_COMMAND
+            );
+            result["clean_segments_command_template"] = "{\"segment_ids\": {{value | to_json}}, \"customOrder\": true}";
+        }
+
         return result;
     }
 
@@ -72,6 +79,11 @@ class VacuumHassComponent extends HassComponent {
             result.state.fan_speed = this.hass.controller.hassAnchorProvider.getAnchor(
                 HassAnchor.ANCHOR.FAN_SPEED
             );
+        }
+        if (this.robot.hasCapability(capabilities.MapSegmentationCapability.TYPE)) {
+            result.state.segments = this.hass.controller.hassAnchorProvider.getAnchor(
+                HassAnchor.ANCHOR.MAP_SEGMENTS
+            ) ?? {};
         }
         return result;
     }

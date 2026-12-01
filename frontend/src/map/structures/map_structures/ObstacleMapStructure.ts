@@ -22,12 +22,12 @@ class ObstacleMapStructure extends MapStructure {
 
 
         const scaledSize = {
-            width: Math.max(considerHiDPI(img.width) / (considerHiDPI(8) / scaleFactor), considerHiDPI(img.width) * 0.3),
-            height: Math.max(considerHiDPI(img.height) / (considerHiDPI(8) / scaleFactor), considerHiDPI(img.height) * 0.3)
+            width: considerHiDPI(img.width) / (considerHiDPI(8) / scaleFactor),
+            height: considerHiDPI(img.height) / (considerHiDPI(8) / scaleFactor)
         };
 
         ctx.drawImage(
-            img,
+            this.getOptimizedImage(img, scaledSize.width, scaledSize.height),
             p0.x - scaledSize.width / 2,
             p0.y - scaledSize.height / 2,
             scaledSize.width,
@@ -38,7 +38,7 @@ class ObstacleMapStructure extends MapStructure {
             ctxWrapper.save();
 
             ctx.textAlign = "center";
-            ctx.font = `${considerHiDPI(32)}px sans-serif`;
+            ctx.font = `${considerHiDPI(32)}px "IBM Plex Sans", "Helvetica", sans-serif`;
             ctx.fillStyle = "rgba(255, 255, 255, 1)";
             ctx.strokeStyle = "rgba(18, 18, 18, 1)";
 

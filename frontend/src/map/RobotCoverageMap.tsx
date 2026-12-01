@@ -1,4 +1,4 @@
-import Map, {MapContainer, MapProps, MapState} from "./Map";
+import BaseMap, {MapContainer, MapProps, MapState} from "./BaseMap";
 import HelpDialog from "../components/HelpDialog";
 import HelpAction from "./actions/edit_map_actions/HelpAction";
 import {PathDrawer} from "./PathDrawer";
@@ -15,7 +15,7 @@ interface CleanupCoverageMapState extends MapState {
     helpDialogOpen: boolean
 }
 
-class RobotCoverageMap extends Map<CleanupCoverageMapProps, CleanupCoverageMapState> {
+class RobotCoverageMap extends BaseMap<CleanupCoverageMapProps, CleanupCoverageMapState> {
     constructor(props: MapProps) {
         super(props);
 
@@ -71,7 +71,7 @@ class RobotCoverageMap extends Map<CleanupCoverageMapProps, CleanupCoverageMapSt
         this.drawableComponents.push(this.mapLayerManager.getCanvas());
 
         const coveragePathImage = await PathDrawer.drawPaths( {
-            paths: this.props.rawMap.entities.filter(e => {
+            pathMapEntities: this.props.rawMap.entities.filter(e => {
                 return e.type === RawMapEntityType.Path;
             }),
             mapWidth: this.props.rawMap.size.x,
@@ -84,7 +84,7 @@ class RobotCoverageMap extends Map<CleanupCoverageMapProps, CleanupCoverageMapSt
         this.drawableComponents.push(coveragePathImage);
 
         const pathsImage = await PathDrawer.drawPaths( {
-            paths: this.props.rawMap.entities.filter(e => {
+            pathMapEntities: this.props.rawMap.entities.filter(e => {
                 return e.type === RawMapEntityType.Path || e.type === RawMapEntityType.PredictedPath;
             }),
             mapWidth: this.props.rawMap.size.x,

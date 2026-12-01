@@ -51,7 +51,7 @@ const SCROLL_PARAMETERS = {
     PIXELS_PER_FULL_STEP: 100
 };
 
-abstract class Map<P, S> extends React.Component<P & MapProps, S & MapState > {
+abstract class BaseMap<P, S> extends React.Component<P & MapProps, S & MapState > {
     protected readonly canvasRef: React.RefObject<HTMLCanvasElement>;
     protected structureManager: StructureManager;
     protected mapLayerManager: MapLayerManager;
@@ -240,7 +240,7 @@ abstract class Map<P, S> extends React.Component<P & MapProps, S & MapState > {
         this.drawableComponents.push(this.mapLayerManager.getCanvas());
 
         const pathsImage = await PathDrawer.drawPaths( {
-            paths: this.props.rawMap.entities.filter(e => {
+            pathMapEntities: this.props.rawMap.entities.filter(e => {
                 return e.type === RawMapEntityType.Path || e.type === RawMapEntityType.PredictedPath;
             }),
             mapWidth: this.props.rawMap.size.x,
@@ -622,4 +622,4 @@ abstract class Map<P, S> extends React.Component<P & MapProps, S & MapState > {
 }
 
 
-export default Map;
+export default BaseMap;
