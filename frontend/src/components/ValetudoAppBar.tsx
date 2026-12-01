@@ -382,8 +382,12 @@ const ValetudoAppBar: React.FunctionComponent<{ paletteMode: PaletteMode, setPal
                                 return (
                                     <ListSubheader
                                         key={`${idx}`}
-                                        sx={{background: "transparent"}}
+                                        sx={{
+                                            background: "transparent",
+                                            userSelect: "none"
+                                        }}
                                         disableSticky={true}
+                                        onClick={(e) => e.stopPropagation()}
                                     >
                                         {value.title}
                                     </ListSubheader>
@@ -435,7 +439,12 @@ const ValetudoAppBar: React.FunctionComponent<{ paletteMode: PaletteMode, setPal
                     })}
 
                     <Divider/>
-                    <ListItem>
+                    <ListItem
+                        onClick={(e) => e.stopPropagation()}
+                        sx={{
+                            userSelect: "none"
+                        }}
+                    >
                         <ListItemIcon>
                             <DarkModeIcon/>
                         </ListItemIcon>
@@ -451,7 +460,12 @@ const ValetudoAppBar: React.FunctionComponent<{ paletteMode: PaletteMode, setPal
 
 
                     <ListSubheader
-                        sx={{background: "transparent"}}>
+                        sx={{
+                            background: "transparent",
+                            userSelect: "none"
+                        }}
+                        onClick={(e) => e.stopPropagation()}
+                    >
                         Links
                     </ListSubheader>
                     <ListItemButton
@@ -459,6 +473,7 @@ const ValetudoAppBar: React.FunctionComponent<{ paletteMode: PaletteMode, setPal
                         href="./swagger/"
                         target="_blank"
                         rel="noopener"
+                        onClick={(e) => e.stopPropagation()}
                     >
                         <ListItemIcon>
                             <SwaggerUIIcon/>
@@ -471,6 +486,7 @@ const ValetudoAppBar: React.FunctionComponent<{ paletteMode: PaletteMode, setPal
                         href="https://congatudo.cloud"
                         target="_blank"
                         rel="noopener"
+                        onClick={(e) => e.stopPropagation()}
                     >
                         <ListItemIcon>
                             <DocsIcon/>
@@ -481,6 +497,7 @@ const ValetudoAppBar: React.FunctionComponent<{ paletteMode: PaletteMode, setPal
                         component="a"
                         href="https://github.com/congatudo/Congatudo"
                         target="_blank"
+                        onClick={(e) => e.stopPropagation()}
                     >
                         <ListItemIcon>
                             <GithubIcon/>
@@ -492,6 +509,7 @@ const ValetudoAppBar: React.FunctionComponent<{ paletteMode: PaletteMode, setPal
                         href="https://congatudo.cloud/general/donate/"
                         target="_blank"
                         rel="noopener"
+                        onClick={(e) => e.stopPropagation()}
                     >
                         <ListItemIcon>
                             <DonateIcon/>
