@@ -18,7 +18,7 @@ const ControlsCard: React.FC<ControlsCardProps> = ({ icon: Icon, title, pending 
                 <Box px={1.5} py={1.5}>
                     <Grid item container alignItems="center" spacing={1}>
                         <Grid item><Icon fontSize="small" /></Grid>
-                        <Grid item style={{paddingTop: 0}}>
+                        <Grid item sx={{marginTop: "-8px" /* ugh */}}>
                             <Typography variant="subtitle1">
                                 {title}
                             </Typography>
