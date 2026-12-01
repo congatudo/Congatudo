@@ -3,7 +3,7 @@ import {
     useRobotStatusQuery
 } from "../../../api";
 import React from "react";
-import {CircularProgress, Grid2, Typography} from \"@mui/material\";
+import {CircularProgress, Grid, Typography} from "@mui/material";
 import {ActionButton} from "../../Styled";
 import GoToTargetClientStructure from "../../structures/client_structures/GoToTargetClientStructure";
 import IntegrationHelpDialog from "../../../components/IntegrationHelpDialog";
@@ -78,8 +78,8 @@ const GoToActions = (
 
     return (
         <>
-            <Grid2 container spacing={1} direction="row-reverse" flexWrap="wrap-reverse">
-                <Grid2 item>
+            <Grid container spacing={1} direction="row-reverse" flexWrap="wrap-reverse">
+                <Grid item>
                     <ActionButton
                         disabled={goToIsExecuting || !canGo || !goToTarget}
                         color="inherit"
@@ -97,8 +97,8 @@ const GoToActions = (
                             />
                         )}
                     </ActionButton>
-                </Grid2>
-                <Grid2 item>
+                </Grid>
+                <Grid item>
                     {
                         goToTarget &&
                         <ActionButton
@@ -111,16 +111,16 @@ const GoToActions = (
                             Clear
                         </ActionButton>
                     }
-                </Grid2>
+                </Grid>
                 {
                     !canGo &&
-                    <Grid2 item>
+                    <Grid item>
                         <Typography variant="caption" color="textSecondary">
                             Cannot go to point while the robot is busy
                         </Typography>
-                    </Grid2>
+                    </Grid>
                 }
-            </Grid2>
+            </Grid>
             <IntegrationHelpDialog
                 dialogOpen={integrationHelpDialogOpen}
                 setDialogOpen={(open: boolean) => {

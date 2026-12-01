@@ -1,5 +1,5 @@
 import React from "react";
-import {Grid2, Paper} from \"@mui/material\";
+import {Grid, Paper} from "@mui/material";
 import {Announcement} from "@mui/icons-material";
 
 const InfoBox = (props: { boxShadow: number, style?: React.CSSProperties, children: React.ReactNode}): React.ReactElement => {
@@ -9,8 +9,8 @@ const InfoBox = (props: { boxShadow: number, style?: React.CSSProperties, childr
             style={props.style}
             sx={{ boxShadow: props.boxShadow }}
         >
-            <Grid2 container direction="row" alignItems="center" style={{padding: "1rem"}}>
-                <Grid2
+            <Grid container direction="row" alignItems="center" style={{padding: "1rem"}}>
+                <Grid
                     item
                     style={{
                         marginLeft: "auto",
@@ -18,8 +18,8 @@ const InfoBox = (props: { boxShadow: number, style?: React.CSSProperties, childr
                     }}
                 >
                     <Announcement fontSize={"large"} color={"info"}/>
-                </Grid2>
-                <Grid2
+                </Grid>
+                <Grid
                     item
                     style={{
                         width: "90%",
@@ -28,8 +28,8 @@ const InfoBox = (props: { boxShadow: number, style?: React.CSSProperties, childr
                     }}
                 >
                     {props.children}
-                </Grid2>
-            </Grid2>
+                </Grid>
+            </Grid>
         </Paper>
     );
 };

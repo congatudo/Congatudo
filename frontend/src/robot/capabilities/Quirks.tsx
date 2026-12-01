@@ -3,13 +3,13 @@ import {
     Box,
     Divider,
     FormControl,
-    Grid2,
+    Grid,
     MenuItem,
     Paper,
     Select,
     SelectChangeEvent,
     Typography
-} from \"@mui/material\";
+} from "@mui/material";
 import {
     Quirk,
     useQuirksQuery,
@@ -35,7 +35,7 @@ const QuirkControl: FunctionComponent<{ quirk: Quirk, style?: React.CSSPropertie
 
 
     return (
-        <Grid2
+        <Grid
             item
             style={props.style}
             sx={{
@@ -92,7 +92,7 @@ const QuirkControl: FunctionComponent<{ quirk: Quirk, style?: React.CSSPropertie
                     </Typography>
                 </FormControl>
             </Paper>
-        </Grid2>
+        </Grid>
     );
 };
 
@@ -151,7 +151,7 @@ const Quirks: FunctionComponent = () => {
 
     return (
         <PaperContainer>
-            <Grid2 container direction="row">
+            <Grid container direction="row">
                 <Box style={{width: "100%"}}>
                     <DetailPageHeaderRow
                         title="Quirks"
@@ -165,11 +165,11 @@ const Quirks: FunctionComponent = () => {
                         isRefreshing={quirksFetching}
                     />
 
-                    <Grid2 container direction="column" style={{marginTop: "1rem"}}>
+                    <Grid container direction="column" style={{marginTop: "1rem"}}>
                         {quirksContent}
-                    </Grid2>
+                    </Grid>
                 </Box>
-            </Grid2>
+            </Grid>
         </PaperContainer>
     );
 };

@@ -3,11 +3,11 @@ import {
     Button,
     ButtonGroup,
     DialogContentText,
-    Grid2,
+    Grid,
     Paper,
     Skeleton,
     Typography,
-} from \"@mui/material\";
+} from "@mui/material";
 import {
     BasicControlCommand,
     StatusState,
@@ -59,25 +59,25 @@ const BasicControls = (): React.ReactElement => {
 
     if (statusPending) {
         return (
-            <Grid2 item>
+            <Grid item>
                 <Paper>
                     <Box p={1}>
                         <Skeleton height="4rem" />
                     </Box>
                 </Paper>
-            </Grid2>
+            </Grid>
         );
     }
 
     if (status === undefined) {
         return (
-            <Grid2 item>
+            <Grid item>
                 <Paper>
                     <Box p={1}>
                         <Typography color="error">Error loading basic controls</Typography>
                     </Box>
                 </Paper>
-            </Grid2>
+            </Grid>
         );
     }
 
@@ -112,11 +112,11 @@ const BasicControls = (): React.ReactElement => {
 
     return (
         <>
-            <Grid2 item>
+            <Grid item>
                 <Paper>
                     <Box p={1.5}>
-                        <Grid2 item container direction="column">
-                            <Grid2 item>
+                        <Grid item container direction="column">
+                            <Grid item>
                                 <ButtonGroup
                                     fullWidth
                                     variant="outlined"
@@ -140,11 +140,11 @@ const BasicControls = (): React.ReactElement => {
                                         );
                                     })}
                                 </ButtonGroup >
-                            </Grid2>
-                        </Grid2>
+                            </Grid>
+                        </Grid>
                     </Box>
                 </Paper>
-            </Grid2>
+            </Grid>
 
             <ConfirmationDialog
                 title="Are you sure you want to start a full cleanup?"

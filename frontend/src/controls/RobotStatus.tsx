@@ -1,10 +1,10 @@
 import {
-    Grid2,
+    Grid,
     LinearProgress,
     linearProgressClasses,
     styled,
     Typography,
-} from \"@mui/material\";
+} from "@mui/material";
 import { green, red, yellow } from "@mui/material/colors";
 import React from "react";
 import {
@@ -92,8 +92,8 @@ const RobotStatus = (): React.ReactElement => {
 
         return batteries.map((battery, index) => {
             return (
-                <Grid2 item container direction="column" key={index}>
-                    <Grid2 item>
+                <Grid item container direction="column" key={index}>
+                    <Grid item>
                         <Typography
                             variant="overline"
                             style={{
@@ -102,11 +102,11 @@ const RobotStatus = (): React.ReactElement => {
                         >
                             Battery{batteries.length > 1 ? ` ${index+1}`: ""}: {Math.round(battery.level)}%
                         </Typography>
-                    </Grid2>
-                    <Grid2 item sx={{ flexGrow: 1, minHeight: "1rem"}}>
+                    </Grid>
+                    <Grid item sx={{ flexGrow: 1, minHeight: "1rem"}}>
                         <BatteryProgress value={battery.level} variant="determinate" />
-                    </Grid2>
-                </Grid2>
+                    </Grid>
+                </Grid>
             );
         });
     }, [batteries, isBatteryError]);
@@ -117,18 +117,18 @@ const RobotStatus = (): React.ReactElement => {
             title="Robot"
             isLoading={isPending}
         >
-            <Grid2 container direction="column">
-                <Grid2 item container direction="row">
-                    <Grid2 item>
+            <Grid container direction="column">
+                <Grid item container direction="row">
+                    <Grid item>
                         {stateDetails}
-                    </Grid2>
-                </Grid2>
+                    </Grid>
+                </Grid>
                 {batteries !== undefined && batteries.length > 0 && (
-                    <Grid2 item container direction="row" width="100%">
+                    <Grid item container direction="row" width="100%">
                         {batteriesDetails}
-                    </Grid2>
+                    </Grid>
                 )}
-            </Grid2>
+            </Grid>
         </ControlsCard>
     );
 };

@@ -8,7 +8,7 @@ import {
     DialogContent,
     DialogTitle,
     Divider,
-    Grid2,
+    Grid,
     Paper,
     Skeleton,
     Stack,
@@ -19,7 +19,7 @@ import {
     TableHead,
     TableRow,
     Typography,
-} from \"@mui/material\";
+} from "@mui/material";
 import React from "react";
 import {
     useRobotInformationQuery,
@@ -102,18 +102,18 @@ const SystemRuntimeInfo = (): React.ReactElement => {
 
         return (
             <Stack spacing={2}>
-                <Grid2 container spacing={2}>
+                <Grid container spacing={2}>
                     {topItems.map(([header, body]) => {
                         return (
-                            <Grid2 item key={header}>
+                            <Grid item key={header}>
                                 <Typography variant="caption" color="textSecondary">
                                     {header}
                                 </Typography>
                                 <Typography variant="body2">{body}</Typography>
-                            </Grid2>
+                            </Grid>
                         );
                     })}
-                </Grid2>
+                </Grid>
                 <ButtonGroup variant="outlined">
                     <Button onClick={() => {
                         setNodeDialogOpen(true);
@@ -134,21 +134,21 @@ const SystemRuntimeInfo = (): React.ReactElement => {
                     <DialogTitle>Node information</DialogTitle>
                     <DialogContent dividers>
                         <Stack spacing={2}>
-                            <Grid2 container spacing={2}>
-                                <Grid2 item>
+                            <Grid container spacing={2}>
+                                <Grid item>
                                     <Typography variant="caption" color="textSecondary">
                                         execPath
                                     </Typography>
                                     <Typography variant="body2">{systemRuntimeInfo.execPath}</Typography>
-                                </Grid2>
-                                <Grid2 item>
+                                </Grid>
+                                <Grid item>
                                     <Typography variant="caption" color="textSecondary">
                                         execArgv
                                     </Typography>
                                     <Typography
                                         variant="body2">{systemRuntimeInfo.execArgv.join(" ")}</Typography>
-                                </Grid2>
-                            </Grid2>
+                                </Grid>
+                            </Grid>
 
                             <TableContainer component={Paper}>
                                 <Table size="small">
@@ -339,28 +339,28 @@ const SystemInformation = (): React.ReactElement => {
 
 
         return (
-            <Grid2 container spacing={2}>
-                <Grid2 item>
+            <Grid container spacing={2}>
+                <Grid item>
                     <Typography variant="caption" color="textSecondary">
                         Hostname
                     </Typography>
                     <Typography variant="body2">{systemHostInfo.hostname}</Typography>
-                </Grid2>
-                <Grid2 item>
+                </Grid>
+                <Grid item>
                     <Typography variant="caption" color="textSecondary">
                         Arch
                     </Typography>
                     <Typography variant="body2">{systemHostInfo.arch}</Typography>
-                </Grid2>
-                <Grid2 item>
+                </Grid>
+                <Grid item>
                     <Typography variant="caption" color="textSecondary">
                         Uptime
                     </Typography>
                     <Typography variant="body2">
                         {convertSecondsToHumans(systemHostInfo.uptime)}
                     </Typography>
-                </Grid2>
-                <Grid2 item xs={12}>
+                </Grid>
+                <Grid item xs={12}>
                     <Typography variant="caption" color="textSecondary">
                         System Memory (RAM)
                     </Typography>
@@ -392,9 +392,9 @@ const SystemInformation = (): React.ReactElement => {
                         }
                         noneLegendLabel={"Free"}
                     />
-                </Grid2>
+                </Grid>
 
-                <Grid2 item xs={12}>
+                <Grid item xs={12}>
                     <Typography variant="caption" color="textSecondary">
                         CPU Usage
                     </Typography>
@@ -423,19 +423,19 @@ const SystemInformation = (): React.ReactElement => {
                             );
                         })
                     }
-                </Grid2>
-            </Grid2>
+                </Grid>
+            </Grid>
 
         );
     }, [systemHostInfo, systemHostInfoPending]);
 
     return (
         <PaperContainer>
-            <Grid2
+            <Grid
                 container
                 spacing={2}
             >
-                <Grid2
+                <Grid
                     item
                     style={{flexGrow: 1}}
                 >
@@ -450,8 +450,8 @@ const SystemInformation = (): React.ReactElement => {
                             {robotInformationView}
                         </CardContent>
                     </Card>
-                </Grid2>
-                <Grid2
+                </Grid>
+                <Grid
                     item
                     style={{flexGrow: 1}}
                 >
@@ -466,8 +466,8 @@ const SystemInformation = (): React.ReactElement => {
                             {valetudoInformationView}
                         </CardContent>
                     </Card>
-                </Grid2>
-                <Grid2
+                </Grid>
+                <Grid
                     item
                     style={{flexGrow: 1}}
                 >
@@ -478,14 +478,14 @@ const SystemInformation = (): React.ReactElement => {
                         }}>
                         {systemHostInformation}
                     </ReloadableCard>
-                </Grid2>
-                <Grid2
+                </Grid>
+                <Grid
                     item
                     style={{flexGrow: 1}}
                 >
                     <SystemRuntimeInfo/>
-                </Grid2>
-            </Grid2>
+                </Grid>
+            </Grid>
         </PaperContainer>
     );
 };

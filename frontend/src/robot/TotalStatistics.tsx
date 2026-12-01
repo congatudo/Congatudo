@@ -6,12 +6,12 @@ import {
     CardMedia,
     Dialog, DialogActions, DialogContent,
     DialogTitle,
-    Grid2,
+    Grid,
     IconButton,
     Skeleton,
     Typography,
     useTheme,
-} from \"@mui/material\";
+} from "@mui/material";
 import {Capability, useTotalStatisticsQuery, ValetudoDataPoint} from "../api";
 import {useCapabilitiesSupported} from "../CapabilitiesProvider";
 import PaperContainer from "../components/PaperContainer";
@@ -53,10 +53,10 @@ const StatisticsGridItem: React.FunctionComponent<{ dataPoint: ValetudoDataPoint
 
     return (
         <>
-            <Grid2 item xs={12} sm={4} style={{userSelect: "none"}}>
+            <Grid item xs={12} sm={4} style={{userSelect: "none"}}>
                 <Card style={{height: "100%"}}>
-                    <Grid2 container style={{height: "100%"}}>
-                        <Grid2
+                    <Grid container style={{height: "100%"}}>
+                        <Grid
                             item
                             style={{
                                 marginLeft: "auto",
@@ -68,15 +68,15 @@ const StatisticsGridItem: React.FunctionComponent<{ dataPoint: ValetudoDataPoint
                                 achievement={mostRecentAchievement}
                                 achieved={mostRecentAchievement !== undefined}
                             />
-                        </Grid2>
-                        <Grid2 item style={{alignSelf: "flex-end", width: "100%"}}>
+                        </Grid>
+                        <Grid item style={{alignSelf: "flex-end", width: "100%"}}>
                             <CardContent style={{paddingBottom: "16px"}}>
                                 {<Typography variant="body1" mb={2}>
                                     {mostRecentAchievement?.description || "No achievement yet"}
                                 </Typography>}
 
-                                <Grid2 container>
-                                    <Grid2
+                                <Grid container>
+                                    <Grid
                                         item
                                         style={{
                                             flexGrow: 3
@@ -88,8 +88,8 @@ const StatisticsGridItem: React.FunctionComponent<{ dataPoint: ValetudoDataPoint
                                         <Typography variant="h5" component="div">
                                             {getHumanReadableStatValue(dataPoint)}
                                         </Typography>
-                                    </Grid2>
-                                    <Grid2
+                                    </Grid>
+                                    <Grid
                                         item
                                         style={{marginTop: "auto"}}
                                     >
@@ -101,13 +101,13 @@ const StatisticsGridItem: React.FunctionComponent<{ dataPoint: ValetudoDataPoint
                                         >
                                             <HistoryIcon/>
                                         </IconButton>
-                                    </Grid2>
-                                </Grid2>
+                                    </Grid>
+                                </Grid>
                             </CardContent>
-                        </Grid2>
-                    </Grid2>
+                        </Grid>
+                    </Grid>
                 </Card>
-            </Grid2>
+            </Grid>
             <Dialog
                 open={overviewDialogOpen}
                 onClose={() => {
@@ -120,7 +120,7 @@ const StatisticsGridItem: React.FunctionComponent<{ dataPoint: ValetudoDataPoint
                 </DialogTitle>
 
                 <DialogContent dividers>
-                    <Grid2 container spacing={2}>
+                    <Grid container spacing={2}>
                         {[...statisticsAchievements[dataPoint.type]].reverse().map((achievement, i) => {
                             const notYetAchievedAchievement : StatisticsAchievement = {
                                 value: achievement.value,
@@ -130,10 +130,10 @@ const StatisticsGridItem: React.FunctionComponent<{ dataPoint: ValetudoDataPoint
                             const achievementToDisplay = dataPoint.value >= achievement.value ? achievement : notYetAchievedAchievement;
 
                             return (
-                                <Grid2 item xs={12} sm={4} style={{userSelect: "none"}} key={`${dataPoint.type}_overview_${i}`}>
+                                <Grid item xs={12} sm={4} style={{userSelect: "none"}} key={`${dataPoint.type}_overview_${i}`}>
                                     <Card style={{height: "100%"}}>
-                                        <Grid2 container style={{height: "100%"}}>
-                                            <Grid2
+                                        <Grid container style={{height: "100%"}}>
+                                            <Grid
                                                 item
                                                 style={{
                                                     marginLeft: "auto",
@@ -145,20 +145,20 @@ const StatisticsGridItem: React.FunctionComponent<{ dataPoint: ValetudoDataPoint
                                                     achievement={achievementToDisplay}
                                                     achieved={achievementToDisplay === achievement}
                                                 />
-                                            </Grid2>
-                                            <Grid2 item style={{alignSelf: "flex-end", width: "100%"}}>
+                                            </Grid>
+                                            <Grid item style={{alignSelf: "flex-end", width: "100%"}}>
                                                 <CardContent style={{paddingBottom: "16px"}}>
                                                     {<Typography variant="body1" mb={2}>
                                                         {achievementToDisplay.description}
                                                     </Typography>}
                                                 </CardContent>
-                                            </Grid2>
-                                        </Grid2>
+                                            </Grid>
+                                        </Grid>
                                     </Card>
-                                </Grid2>
+                                </Grid>
                             );
                         })}
-                    </Grid2>
+                    </Grid>
 
                 </DialogContent>
                 <DialogActions>
@@ -292,9 +292,9 @@ const TotalStatisticsInternal: React.FunctionComponent = (): React.ReactElement 
         });
 
         return (
-            <Grid2 container spacing={2}>
+            <Grid container spacing={2}>
                 {statistics}
-            </Grid2>
+            </Grid>
         );
     }, [totalStatisticsError, totalStatisticsPending, totalStatisticsState]);
 };

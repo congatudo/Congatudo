@@ -1,4 +1,4 @@
-import {Box, Divider, Grid2, styled} from \"@mui/material\";
+import {Box, Divider, Grid, styled} from "@mui/material";
 import ControlsBody from "./controls";
 import {useIsMobileView} from "./hooks";
 import {FullHeightGrid} from "./components/FullHeightGrid";
@@ -44,9 +44,9 @@ const HomePage = (): React.ReactElement => {
 
     return (
         <FullHeightGrid container direction="row" justifyContent="space-evenly">
-            <Grid2 item sm md lg xl>
+            <Grid item sm md lg xl>
                 <LiveMapPage/>
-            </Grid2>
+            </Grid>
             <Divider orientation="vertical"/>
             <ScrollableGrid item sm={4} md={4} lg={4} xl={3}>
                 <Box m={1}>

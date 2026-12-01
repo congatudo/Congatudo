@@ -168,8 +168,8 @@ const ZoneActions = (
 
     return (
         <>
-            <Grid2 container spacing={1} direction="row-reverse" flexWrap="wrap-reverse">
-                <Grid2 item>
+            <Grid container spacing={1} direction="row-reverse" flexWrap="wrap-reverse">
+                <Grid item>
                     <ActionButton
                         disabled={!didSelectZones || cleanTemporaryZonesIsExecuting || !canClean}
                         color="inherit"
@@ -186,10 +186,10 @@ const ZoneActions = (
                             />
                         )}
                     </ActionButton>
-                </Grid2>
+                </Grid>
                 {
                     zoneProperties.iterationCount.max > 1 &&
-                    <Grid2 item>
+                    <Grid item>
                         <ActionButton
                             color="inherit"
                             size="medium"
@@ -202,9 +202,9 @@ const ZoneActions = (
                         >
                             <IterationsIcon iterationCount={iterationCount}/>
                         </ActionButton>
-                    </Grid2>
+                    </Grid>
                 }
-                <Grid2 item>
+                <Grid item>
                     <ActionButton
                         disabled={zones.length === zoneProperties.zoneCount.max || cleanTemporaryZonesIsExecuting}
                         color="inherit"
@@ -214,10 +214,10 @@ const ZoneActions = (
                     >
                         Add ({zones.length}/{zoneProperties.zoneCount.max})
                     </ActionButton>
-                </Grid2>
+                </Grid>
                 {
                     didSelectZones &&
-                    <Grid2 item>
+                    <Grid item>
                         <ActionButton
                             disabled={cleanTemporaryZonesIsExecuting}
                             color="inherit"
@@ -227,17 +227,17 @@ const ZoneActions = (
                         >
                             Clear
                         </ActionButton>
-                    </Grid2>
+                    </Grid>
                 }
                 {
                     (didSelectZones && !canClean) &&
-                    <Grid2 item>
+                    <Grid item>
                         <Typography variant="caption" color="textSecondary">
                             Cannot start zone cleaning while the robot is busy
                         </Typography>
-                    </Grid2>
+                    </Grid>
                 }
-            </Grid2>
+            </Grid>
             <IntegrationHelpDialog
                 dialogOpen={integrationHelpDialogOpen}
                 setDialogOpen={(open: boolean) => {

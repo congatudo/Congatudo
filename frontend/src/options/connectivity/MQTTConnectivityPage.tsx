@@ -11,7 +11,7 @@ import {
     FormGroup,
     FormHelperText,
     FormLabel,
-    Grid2,
+    Grid,
     IconButton,
     Input,
     InputAdornment,
@@ -21,7 +21,7 @@ import {
     Switch,
     Typography,
     useTheme,
-} from \"@mui/material\";
+} from "@mui/material";
 import {
     ArrowUpward,
     Visibility as VisibilityIcon,
@@ -155,11 +155,11 @@ const MQTTStatusComponent: React.FunctionComponent<{
 
 
     return (
-        <Grid2 container alignItems="center" direction="column" style={{paddingBottom: "1rem"}}>
-            <Grid2 item style={{marginTop: "1rem"}}>
+        <Grid container alignItems="center" direction="column" style={{paddingBottom: "1rem"}}>
+            <Grid item style={{marginTop: "1rem"}}>
                 {getIconForState()}
-            </Grid2>
-            <Grid2
+            </Grid>
+            <Grid
                 item
                 sx={{
                     maxWidth: "100% !important", //Why, MUI? Why?
@@ -169,14 +169,14 @@ const MQTTStatusComponent: React.FunctionComponent<{
                 }}
             >
                 {getContentForState()}
-            </Grid2>
-            <Grid2
+            </Grid>
+            <Grid
                 item
                 container
                 direction="row"
                 style={{marginTop: "1rem"}}
             >
-                <Grid2
+                <Grid
                     item
                     style={{flexGrow: 1}}
                     p={1}
@@ -192,8 +192,8 @@ const MQTTStatusComponent: React.FunctionComponent<{
                             {getMessageStats()}
                         </CardContent>
                     </Card>
-                </Grid2>
-                <Grid2
+                </Grid>
+                <Grid
                     item
                     style={{flexGrow: 1}}
                     p={1}
@@ -209,9 +209,9 @@ const MQTTStatusComponent: React.FunctionComponent<{
                             {getConnectionStats()}
                         </CardContent>
                     </Card>
-                </Grid2>
-            </Grid2>
-        </Grid2>
+                </Grid>
+            </Grid>
+        </Grid>
     );
 };
 
@@ -827,8 +827,8 @@ const MQTTConnectivity = (): React.ReactElement => {
 
             <Divider sx={{mt: 1}} style={{marginBottom: "1rem"}}/>
 
-            <Grid2 container>
-                <Grid2 item style={{marginLeft: "auto"}}>
+            <Grid container>
+                <Grid item style={{marginLeft: "auto"}}>
                     <LoadingButton
                         disabled={!configurationModified}
                         loading={mqttConfigurationUpdating}
@@ -843,8 +843,8 @@ const MQTTConnectivity = (): React.ReactElement => {
                     >
                         Save configuration
                     </LoadingButton>
-                </Grid2>
-            </Grid2>
+                </Grid>
+            </Grid>
         </>
     );
 };
@@ -857,7 +857,7 @@ const MQTTConnectivityPage = (): React.ReactElement => {
 
     return (
         <PaperContainer>
-            <Grid2 container direction="row">
+            <Grid container direction="row">
                 <Box style={{width: "100%"}}>
                     <DetailPageHeaderRow
                         title="MQTT Connectivity"
@@ -871,7 +871,7 @@ const MQTTConnectivityPage = (): React.ReactElement => {
                     />
                     <MQTTConnectivity/>
                 </Box>
-            </Grid2>
+            </Grid>
         </PaperContainer>
     );
 };

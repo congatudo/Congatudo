@@ -1,4 +1,4 @@
-import {Card, CardContent, Divider, Grid2, IconButton, styled, Typography} from \"@mui/material\";
+import {Card, CardContent, Divider, Grid, IconButton, styled, Typography} from "@mui/material";
 import React, {FunctionComponent} from "react";
 import {Help as HelpIcon, Refresh as RefreshIcon} from "@mui/icons-material";
 import {LoadingButton} from "@mui/lab";
@@ -41,21 +41,21 @@ const ReloadableCard: FunctionComponent<ReloadableCardProps> = ({
                 sx={{boxShadow: boxShadow}}
             >
                 <CardContent>
-                    <Grid2
+                    <Grid
                         container
                         spacing={4}
                         alignItems="center"
                         justifyContent="space-between"
                     >
-                        <Grid2 item>
+                        <Grid item>
                             <Typography variant="h6" gutterBottom>
                                 {title}
                             </Typography>
-                        </Grid2>
-                        <Grid2 item>
-                            <Grid2 container>
+                        </Grid>
+                        <Grid item>
+                            <Grid container>
                                 {helpText && (
-                                    <Grid2
+                                    <Grid
                                         item
                                         style={{marginTop:"-0.125rem"}} //:(
                                     >
@@ -67,18 +67,18 @@ const ReloadableCard: FunctionComponent<ReloadableCardProps> = ({
                                         >
                                             <HelpIcon/>
                                         </IconButton>
-                                    </Grid2>
+                                    </Grid>
                                 )}
                                 {reloadButton || (onReload && (
-                                    <Grid2 item>
+                                    <Grid item>
                                         <TopRightIconButton loading={loading} onClick={onReload} title="Refresh">
                                             <RefreshIcon/>
                                         </TopRightIconButton>
-                                    </Grid2>
+                                    </Grid>
                                 ))}
-                            </Grid2>
-                        </Grid2>
-                    </Grid2>
+                            </Grid>
+                        </Grid>
+                    </Grid>
                     {divider && <Divider sx={{mb: 1}}/>}
                     {children}
                 </CardContent>

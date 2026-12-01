@@ -1,6 +1,6 @@
 import {
     Box,
-    Grid2,
+    Grid,
     Icon,
     Paper,
     Skeleton,
@@ -8,7 +8,7 @@ import {
     sliderClasses,
     styled,
     Typography,
-} from \"@mui/material\";
+} from "@mui/material";
 import {Mark} from "@mui/base";
 import React from "react";
 import {
@@ -122,17 +122,17 @@ const PresetSelectionControl = (props: PresetSelectionProps): React.ReactElement
     const body = React.useMemo(() => {
         if (presetsPending) {
             return (
-                <Grid2 item>
+                <Grid item>
                     <Skeleton height={"3rem"} />
-                </Grid2>
+                </Grid>
             );
         }
 
         if (presetLoadError || preset === undefined) {
             return (
-                <Grid2 item>
+                <Grid item>
                     <Typography color="error">Error loading {capability}</Typography>
-                </Grid2>
+                </Grid>
             );
         }
 
@@ -164,11 +164,11 @@ const PresetSelectionControl = (props: PresetSelectionProps): React.ReactElement
     ]);
 
     return (
-        <Grid2 item>
+        <Grid item>
             <Paper sx={{minHeight: "2.5em"}}>
-                <Grid2 container direction="column">
+                <Grid container direction="column">
                     <Box px={1.5} pt={1}>
-                        <Grid2
+                        <Grid
                             item
                             container
                             alignItems="center"
@@ -178,55 +178,55 @@ const PresetSelectionControl = (props: PresetSelectionProps): React.ReactElement
                             }}
                             style={{cursor: "pointer"}}
                         >
-                            <Grid2 item>{icon}</Grid2>
-                            <Grid2 item sx={{marginTop: "-8px" /* ugh */}}>
+                            <Grid item>{icon}</Grid>
+                            <Grid item sx={{marginTop: "-8px" /* ugh */}}>
                                 <Typography variant="subtitle1" id={`${capability}-slider-label`}>
                                     {label}
                                 </Typography>
-                            </Grid2>
-                            <Grid2 item>
+                            </Grid>
+                            <Grid item>
                                 <LoadingFade in={pending}
                                     transitionDelay={pending ? "500ms" : "0ms"}
                                     size={20}/>
-                            </Grid2>
-                            <Grid2
+                            </Grid>
+                            <Grid
                                 item
                                 sx={{
                                     marginLeft: "auto"
                                 }}
                             >
-                                <Grid2 container>
+                                <Grid container>
                                     {
                                         !pending &&
-                                        <Grid2 item sx={{marginTop: "-2px" /* ugh */}}>
+                                        <Grid item sx={{marginTop: "-2px" /* ugh */}}>
                                             <Typography variant="subtitle1" sx={{paddingRight: "8px"}}>
                                                 {preset?.value ? presetFriendlyNames[preset.value] : ""}
                                             </Typography>
-                                        </Grid2>
+                                        </Grid>
                                     }
 
-                                    <Grid2
+                                    <Grid
                                         item
                                         sx={{
                                             marginLeft: "auto"
                                         }}
                                     >
                                         <StyledIcon as={presetSelectionSliderOpen ? CloseIcon : OpenIcon}/>
-                                    </Grid2>
+                                    </Grid>
 
-                                </Grid2>
-                            </Grid2>
-                        </Grid2>
-                        <Grid2 item sx={{
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                        <Grid item sx={{
                             display: presetSelectionSliderOpen ? "inherit" : "none",
                             minHeight: "3.75rem"
                         }}>
                             {body}
-                        </Grid2>
+                        </Grid>
                     </Box>
-                </Grid2>
+                </Grid>
             </Paper>
-        </Grid2>
+        </Grid>
     );
 };
 

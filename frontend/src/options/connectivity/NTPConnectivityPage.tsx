@@ -3,11 +3,11 @@ import {
     Checkbox,
     Divider,
     FormControlLabel,
-    Grid2,
+    Grid,
     Skeleton,
     TextField,
     Typography,
-} from \"@mui/material\";
+} from "@mui/material";
 import React from "react";
 import {
     NTPClientStatus,
@@ -90,11 +90,11 @@ const NTPClientStatusComponent: React.FunctionComponent<{
 
 
     return (
-        <Grid2 container alignItems="center" direction="column" style={{paddingBottom: "1rem"}}>
-            <Grid2 item style={{marginTop: "1rem"}}>
+        <Grid container alignItems="center" direction="column" style={{paddingBottom: "1rem"}}>
+            <Grid item style={{marginTop: "1rem"}}>
                 {getIconForState()}
-            </Grid2>
-            <Grid2
+            </Grid>
+            <Grid
                 item
                 sx={{
                     maxWidth: "100% !important", //Why, MUI? Why?
@@ -104,8 +104,8 @@ const NTPClientStatusComponent: React.FunctionComponent<{
                 }}
             >
                 {getContentForState()}
-            </Grid2>
-            <Grid2
+            </Grid>
+            <Grid
                 item
                 sx={{
                     maxWidth: "100% !important", //Why, MUI? Why?
@@ -116,8 +116,8 @@ const NTPClientStatusComponent: React.FunctionComponent<{
                 }}
             >
                 Current robot time: {status.robotTime}
-            </Grid2>
-        </Grid2>
+            </Grid>
+        </Grid>
     );
 };
 
@@ -185,8 +185,8 @@ const NTPConnectivity = (): React.ReactElement => {
                 label="NTP enabled"
                 sx={{mb: 1}}
             />
-            <Grid2 container spacing={1} sx={{mb: 2}}>
-                <Grid2 item xs="auto" style={{flexGrow: 1}}>
+            <Grid container spacing={1} sx={{mb: 2}}>
+                <Grid item xs="auto" style={{flexGrow: 1}}>
                     <TextField
                         style={{width: "100%"}}
                         label="Server"
@@ -198,8 +198,8 @@ const NTPConnectivity = (): React.ReactElement => {
                             setConfigurationModified(true);
                         }}
                     />
-                </Grid2>
-                <Grid2 item xs="auto" style={{flexGrow: 1}}>
+                </Grid>
+                <Grid item xs="auto" style={{flexGrow: 1}}>
                     <TextField
                         style={{width: "100%"}}
                         label="Port"
@@ -213,8 +213,8 @@ const NTPConnectivity = (): React.ReactElement => {
                             setConfigurationModified(true);
                         }}
                     />
-                </Grid2>
-                <Grid2 item xs="auto" style={{flexGrow: 1}}>
+                </Grid>
+                <Grid item xs="auto" style={{flexGrow: 1}}>
                     <TextField
                         style={{width: "100%"}}
                         label="Interval (hours)"
@@ -229,8 +229,8 @@ const NTPConnectivity = (): React.ReactElement => {
                             setConfigurationModified(true);
                         }}
                     />
-                </Grid2>
-                <Grid2 item xs="auto" style={{flexGrow: 1}}>
+                </Grid>
+                <Grid item xs="auto" style={{flexGrow: 1}}>
                     <TextField
                         style={{width: "100%"}}
                         label="Timeout (seconds)"
@@ -245,8 +245,8 @@ const NTPConnectivity = (): React.ReactElement => {
                             setConfigurationModified(true);
                         }}
                     />
-                </Grid2>
-            </Grid2>
+                </Grid>
+            </Grid>
 
             <InfoBox
                 boxShadow={5}
@@ -262,8 +262,8 @@ const NTPConnectivity = (): React.ReactElement => {
             </InfoBox>
 
             <Divider sx={{mt: 1}} style={{marginBottom: "1rem"}}/>
-            <Grid2 container>
-                <Grid2 item style={{marginLeft: "auto"}}>
+            <Grid container>
+                <Grid item style={{marginLeft: "auto"}}>
                     <LoadingButton
                         loading={configurationUpdating}
                         color="primary"
@@ -282,8 +282,8 @@ const NTPConnectivity = (): React.ReactElement => {
                     >
                         Save configuration
                     </LoadingButton>
-                </Grid2>
-            </Grid2>
+                </Grid>
+            </Grid>
         </>
     );
 };
@@ -296,7 +296,7 @@ const NTPConnectivityPage = (): React.ReactElement => {
 
     return (
         <PaperContainer>
-            <Grid2 container direction="row">
+            <Grid container direction="row">
                 <Box style={{width: "100%"}}>
                     <DetailPageHeaderRow
                         title="NTP Connectivity"
@@ -311,7 +311,7 @@ const NTPConnectivityPage = (): React.ReactElement => {
 
                     <NTPConnectivity/>
                 </Box>
-            </Grid2>
+            </Grid>
         </PaperContainer>
     );
 };

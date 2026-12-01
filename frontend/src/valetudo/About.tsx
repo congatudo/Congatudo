@@ -1,5 +1,5 @@
 import PaperContainer from "../components/PaperContainer";
-import {Box, Grid2} from \"@mui/material\";
+import {Box, Grid} from "@mui/material";
 import {Info as AboutIcon} from "@mui/icons-material";
 import React from "react";
 import ReactMarkdown from "react-markdown";
@@ -13,14 +13,14 @@ import DetailPageHeaderRow from "../components/DetailPageHeaderRow";
 const About = (): React.ReactElement => {
     return (
         <PaperContainer>
-            <Grid2 container direction="row">
+            <Grid container direction="row">
                 <Box style={{width: "100%"}}>
                     <DetailPageHeaderRow
                         title="About Congatudo"
                         icon={<AboutIcon/>}
                     />
 
-                    <Grid2
+                    <Grid
                         item
                         style={{
                             padding: "1rem",
@@ -36,7 +36,7 @@ const About = (): React.ReactElement => {
                                 width: "100%"
                             }}
                         />
-                    </Grid2>
+                    </Grid>
 
                     <ReactMarkdown
                         remarkPlugins={[gfm]}
@@ -46,7 +46,7 @@ const About = (): React.ReactElement => {
                         {AboutText}
                     </ReactMarkdown>
                 </Box>
-            </Grid2>
+            </Grid>
         </PaperContainer>
     );
 };

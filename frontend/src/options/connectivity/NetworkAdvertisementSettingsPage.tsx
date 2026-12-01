@@ -3,11 +3,11 @@ import {
     Checkbox,
     Divider,
     FormControlLabel,
-    Grid2,
+    Grid,
     Skeleton,
     TextField,
     Typography
-} from \"@mui/material\";
+} from "@mui/material";
 import React from "react";
 import {
     useNetworkAdvertisementConfigurationMutation,
@@ -77,8 +77,8 @@ const NetworkAdvertisementSettings = (): React.ReactElement => {
                 label="Network Advertisement enabled"
                 sx={{mb: 1, marginTop: "1rem", userSelect: "none"}}
             />
-            <Grid2 container spacing={1} sx={{mb: 1, mt: "1rem"}} direction="row">
-                <Grid2 item xs="auto" style={{flexGrow: 1}}>
+            <Grid container spacing={1} sx={{mb: 1, mt: "1rem"}} direction="row">
+                <Grid item xs="auto" style={{flexGrow: 1}}>
                     <TextField
                         style={{width: "100%"}}
                         label="Zeroconf Hostname"
@@ -89,8 +89,8 @@ const NetworkAdvertisementSettings = (): React.ReactElement => {
                             readOnly: true,
                         }}
                     />
-                </Grid2>
-            </Grid2>
+                </Grid>
+            </Grid>
 
             <InfoBox
                 boxShadow={5}
@@ -104,7 +104,7 @@ const NetworkAdvertisementSettings = (): React.ReactElement => {
                     local network using mDNS/Bonjour and SSDP/UPnP.
                     It is not recommended to disable this feature, as it will break those companion apps.
                     <br/><br/>
-                    One common pitfall of these "it just works" technologies is that they&apos;re incredibly hard to debug
+                    One common pitfall of these &quot;it just works&quot; technologies is that they&apos;re incredibly hard to debug
                     the moment they don&apos;t anymore. They&apos;re using Multicast broadcasts, which, by-default, cannot traverse
                     subnet boundaries. It is also a networking feature obscure enough to still sometimes be broken
                     by bad Wi-Fi driver or OS updates, misconfiguration or just broken hardware in general.<br/>
@@ -114,8 +114,8 @@ const NetworkAdvertisementSettings = (): React.ReactElement => {
             </InfoBox>
 
             <Divider sx={{mt: 1}} style={{marginBottom: "1rem"}}/>
-            <Grid2 container>
-                <Grid2 item style={{marginLeft: "auto"}}>
+            <Grid container>
+                <Grid item style={{marginLeft: "auto"}}>
                     <LoadingButton
                         loading={configurationUpdating}
                         color="primary"
@@ -130,8 +130,8 @@ const NetworkAdvertisementSettings = (): React.ReactElement => {
                     >
                         Save configuration
                     </LoadingButton>
-                </Grid2>
-            </Grid2>
+                </Grid>
+            </Grid>
         </>
     );
 };
@@ -139,7 +139,7 @@ const NetworkAdvertisementSettings = (): React.ReactElement => {
 const NetworkAdvertisementSettingsPage = (): React.ReactElement => {
     return (
         <PaperContainer>
-            <Grid2 container direction="row">
+            <Grid container direction="row">
                 <Box style={{width: "100%"}}>
                     <DetailPageHeaderRow
                         title="Network Advertisement"
@@ -148,7 +148,7 @@ const NetworkAdvertisementSettingsPage = (): React.ReactElement => {
 
                     <NetworkAdvertisementSettings/>
                 </Box>
-            </Grid2>
+            </Grid>
         </PaperContainer>
     );
 };

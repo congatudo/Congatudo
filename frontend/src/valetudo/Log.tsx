@@ -1,14 +1,14 @@
 import {
     alpha,
     FormControl,
-    Grid2,
+    Grid,
     InputBase,
     InputLabel,
     MenuItem,
     Select,
     styled,
     Typography,
-} from \"@mui/material\";
+} from "@mui/material";
 import {Refresh as RefreshIcon, FilterAlt as FilterAltIcon} from "@mui/icons-material";
 import React from "react";
 import styles from "./Log.module.css";
@@ -123,8 +123,8 @@ const Log = (): React.ReactElement => {
         }
 
         return (
-            <Grid2 container>
-                <Grid2
+            <Grid container>
+                <Grid
                     item
                     container
                     alignItems={"center"}
@@ -136,7 +136,7 @@ const Log = (): React.ReactElement => {
                         userSelect: "none"
                     }}
                 >
-                    <Grid2 item xs={4} sm={9}>
+                    <Grid item xs={4} sm={9}>
                         <Search>
                             <SearchIconWrapper>
                                 <FilterAltIcon/>
@@ -152,8 +152,8 @@ const Log = (): React.ReactElement => {
                                 }}
                             />
                         </Search>
-                    </Grid2>
-                    <Grid2 item xs={3} sm={2}>
+                    </Grid>
+                    <Grid item xs={3} sm={2}>
                         <FormControl fullWidth>
                             <InputLabel id="log-level-selector">Current Level</InputLabel>
                             <Select
@@ -171,8 +171,8 @@ const Log = (): React.ReactElement => {
                                 })}
                             </Select>
                         </FormControl>
-                    </Grid2>
-                    <Grid2 item xs={1} sm={1}>
+                    </Grid>
+                    <Grid item xs={1} sm={1}>
                         <LoadingButton
                             loading={logDataFetching}
                             onClick={() => {
@@ -189,9 +189,9 @@ const Log = (): React.ReactElement => {
                         >
                             <RefreshIcon/>
                         </LoadingButton>
-                    </Grid2>
-                </Grid2>
-                <Grid2
+                    </Grid>
+                </Grid>
+                <Grid
                     item
                     sx={{
                         width: "100%"
@@ -204,8 +204,8 @@ const Log = (): React.ReactElement => {
                         }}
                         logLines={filteredLog}
                     />
-                </Grid2>
-            </Grid2>
+                </Grid>
+            </Grid>
         );
     }, [logData, logDataFetching, logError, logRefetch, logLevel, logLevelError, logLevelRefetch, mutateLogLevel, filter, setFilter]);
 

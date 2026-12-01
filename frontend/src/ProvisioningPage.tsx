@@ -6,7 +6,7 @@ import {
     DialogTitle,
     Divider,
     FormControl,
-    Grid2,
+    Grid,
     IconButton,
     Input,
     InputAdornment,
@@ -20,7 +20,7 @@ import {
     Skeleton,
     TextField,
     Typography
-} from \"@mui/material\";
+} from "@mui/material";
 import {ReactComponent as Logo} from "./assets/icons/congatudo_logo_with_name.svg";
 import React from "react";
 import {
@@ -234,18 +234,18 @@ const ProvisioningPage = (): React.ReactElement => {
         ];
 
         return (
-            <Grid2 container direction="row" sx={{padding: "1rem", justifyContent: "space-around"}}>
+            <Grid container direction="row" sx={{padding: "1rem", justifyContent: "space-around"}}>
                 {items.map(([header, body]) => {
                     return (
-                        <Grid2 item key={header}>
+                        <Grid item key={header}>
                             <Typography variant="caption" color="textSecondary">
                                 {header}
                             </Typography>
                             <Typography variant="body2">{body}</Typography>
-                        </Grid2>
+                        </Grid>
                     );
                 })}
-            </Grid2>
+            </Grid>
         );
     }, [robotInformation, robotInformationPending, version, versionPending]);
 
@@ -262,11 +262,11 @@ const ProvisioningPage = (): React.ReactElement => {
                     maxWidth: "600px"
                 }}
             >
-                <Grid2
+                <Grid
                     container
                     direction="row"
                 >
-                    <Grid2 item>
+                    <Grid item>
                         <Box px={2} pt={2} pb={1}>
                             <Logo
                                 style={{
@@ -275,8 +275,8 @@ const ProvisioningPage = (): React.ReactElement => {
                                 }}
                             />
                         </Box>
-                    </Grid2>
-                </Grid2>
+                    </Grid>
+                </Grid>
                 <Typography
                     variant="body1"
                     style={{
@@ -306,8 +306,8 @@ const ProvisioningPage = (): React.ReactElement => {
                     </>
                 }
 
-                <Grid2 item container sx={{padding: "1rem"}} direction="column">
-                    <Grid2 item sx={{paddingLeft: "1rem", paddingRight: "1rem"}}>
+                <Grid item container sx={{padding: "1rem"}} direction="column">
+                    <Grid item sx={{paddingLeft: "1rem", paddingRight: "1rem"}}>
                         <TextField
                             label="SSID/Wi-Fi name"
                             variant="standard"
@@ -317,9 +317,9 @@ const ProvisioningPage = (): React.ReactElement => {
                                 setNewSSID(e.target.value);
                             }}
                         />
-                    </Grid2>
+                    </Grid>
 
-                    <Grid2 item sx={{paddingLeft: "1rem", paddingRight: "1rem"}}>
+                    <Grid item sx={{paddingLeft: "1rem", paddingRight: "1rem"}}>
                         <FormControl style={{width: "100%"}} variant="standard">
                             <InputLabel htmlFor="standard-adornment-password">PSK/Password</InputLabel>
                             <Input
@@ -347,9 +347,9 @@ const ProvisioningPage = (): React.ReactElement => {
                                     setNewPSK(e.target.value);
                                 }}/>
                         </FormControl>
-                    </Grid2>
+                    </Grid>
 
-                    <Grid2 item sx={{marginLeft: "auto", marginTop: "0.75rem"}}>
+                    <Grid item sx={{marginLeft: "auto", marginTop: "0.75rem"}}>
                         <LoadingButton
                             loading={wifiConfigurationUpdating}
                             variant="outlined"
@@ -369,9 +369,9 @@ const ProvisioningPage = (): React.ReactElement => {
                         >
                             Apply
                         </LoadingButton>
-                    </Grid2>
+                    </Grid>
 
-                </Grid2>
+                </Grid>
             </Paper>
 
             <Dialog open={successDialogOpen}>

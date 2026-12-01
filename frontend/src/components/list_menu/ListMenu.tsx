@@ -1,4 +1,4 @@
-import {Divider, Grid2, IconButton, List, ListItemText} from \"@mui/material\";
+import {Divider, Grid, IconButton, List, ListItemText} from "@mui/material";
 import React from "react";
 import {SpacerListMenuItem} from "./SpacerListMenuItem";
 import HelpDialog from "../HelpDialog";
@@ -28,8 +28,8 @@ export const ListMenu: React.FunctionComponent<{
                     width: "100%",
                 }}
                 subheader={
-                    <Grid2 container>
-                        <Grid2
+                    <Grid container>
+                        <Grid
                             item
                             style={{
                                 maxWidth: helpText ? "84%" : undefined //Unfortunately, 85% does not fit next to the help on an iphone 5
@@ -45,9 +45,9 @@ export const ListMenu: React.FunctionComponent<{
                                 primary={primaryHeader}
                                 secondary={secondaryHeader}
                             />
-                        </Grid2>
+                        </Grid>
                         {helpText && (
-                            <Grid2
+                            <Grid
                                 item
                                 style={{marginLeft: "auto", marginRight: "0.5rem"}}
                             >
@@ -59,9 +59,9 @@ export const ListMenu: React.FunctionComponent<{
                                 >
                                     <HelpIcon/>
                                 </IconButton>
-                            </Grid2>
+                            </Grid>
                         )}
-                    </Grid2>
+                    </Grid>
                 }
             >
                 {listItems.map((item, idx) => {

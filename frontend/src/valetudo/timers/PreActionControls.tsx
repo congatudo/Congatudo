@@ -5,12 +5,12 @@ import {
     CircularProgress,
     FormControl,
     FormControlLabel,
-    Grid2,
+    Grid,
     InputLabel,
     MenuItem,
     Select,
     Typography
-} from \"@mui/material\";
+} from "@mui/material";
 import {Capability, PresetSelectionState, usePresetSelectionsQuery} from "../../api";
 import {presetFriendlyNames, sortPresets} from "../../presetUtils";
 
@@ -62,22 +62,22 @@ const PresetSelectionPreActionControl: FunctionComponent<{
 
     if (presetsPending) {
         return (
-            <Grid2 item>
+            <Grid item>
                 <CircularProgress size={20} />
-            </Grid2>
+            </Grid>
         );
     }
 
     if (presetLoadError) {
         return (
-            <Grid2 item>
+            <Grid item>
                 <Typography color="error">Error loading {capability}</Typography>
-            </Grid2>
+            </Grid>
         );
     }
 
     return (
-        <Grid2
+        <Grid
             container
             direction="row"
             sx={{
@@ -86,7 +86,7 @@ const PresetSelectionPreActionControl: FunctionComponent<{
                 padding: "0.5rem"
             }}
         >
-            <Grid2 item sx={{minWidth: "9rem"}}>
+            <Grid item sx={{minWidth: "9rem"}}>
                 <FormControlLabel
                     sx={{userSelect: "none"}}
                     control={
@@ -106,8 +106,8 @@ const PresetSelectionPreActionControl: FunctionComponent<{
                     }
                     label={label}
                 />
-            </Grid2>
-            <Grid2 item sx={{flexGrow: 1, marginLeft: "1rem"}}>
+            </Grid>
+            <Grid item sx={{flexGrow: 1, marginLeft: "1rem"}}>
                 <FormControl sx={{width: "100%"}}>
                     <InputLabel id={"FanSpeedControlPreActionControl_presets_label"}>Preset</InputLabel>
                     <Select
@@ -129,8 +129,8 @@ const PresetSelectionPreActionControl: FunctionComponent<{
                         {presetMenuItems}
                     </Select>
                 </FormControl>
-            </Grid2>
-        </Grid2>
+            </Grid>
+        </Grid>
     );
 };
 

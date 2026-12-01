@@ -60,7 +60,7 @@ const NetworkAdvertisementSettings = (): React.ReactElement => {
 
     return (
         <PaperContainer>
-            <Grid2 container direction="row">
+            <Grid container direction="row">
                 <Box style={{width: "100%"}}>
                     <DetailPageHeaderRow
                         title="Network Advertisement"
@@ -80,8 +80,8 @@ const NetworkAdvertisementSettings = (): React.ReactElement => {
                         label="Network Advertisement enabled"
                         sx={{mb: 1, marginTop: "1rem", userSelect: "none"}}
                     />
-                    <Grid2 container spacing={1} sx={{mb: 1, mt: "1rem"}} direction="row">
-                        <Grid2 item xs="auto" style={{flexGrow: 1}}>
+                    <Grid container spacing={1} sx={{mb: 1, mt: "1rem"}} direction="row">
+                        <Grid item xs="auto" style={{flexGrow: 1}}>
                             <TextField
                                 style={{width: "100%"}}
                                 label="Zeroconf Hostname"
@@ -92,8 +92,8 @@ const NetworkAdvertisementSettings = (): React.ReactElement => {
                                     readOnly: true,
                                 }}
                             />
-                        </Grid2>
-                    </Grid2>
+                        </Grid>
+                    </Grid>
 
                     <InfoBox
                         boxShadow={5}
@@ -113,8 +113,8 @@ const NetworkAdvertisementSettings = (): React.ReactElement => {
                     </InfoBox>
 
                     <Divider sx={{mt: 1}} style={{marginBottom: "1rem"}}/>
-                    <Grid2 container>
-                        <Grid2 item style={{marginLeft: "auto"}}>
+                    <Grid container>
+                        <Grid item style={{marginLeft: "auto"}}>
                             <LoadingButton
                                 loading={configurationUpdating}
                                 color="primary"
@@ -129,10 +129,10 @@ const NetworkAdvertisementSettings = (): React.ReactElement => {
                             >
                                 Save configuration
                             </LoadingButton>
-                        </Grid2>
-                    </Grid2>
+                        </Grid>
+                    </Grid>
                 </Box>
-            </Grid2>
+            </Grid>
         </PaperContainer>
     );
 };
