@@ -151,11 +151,11 @@ const MQTTStatusComponent : React.FunctionComponent<{ status: MQTTStatus | undef
 
 
     return (
-        <Grid container alignItems="center" direction="column" style={{paddingBottom:"1rem"}}>
-            <Grid item style={{marginTop:"1rem"}}>
+        <Grid2 container alignItems="center" direction="column" style={{paddingBottom:"1rem"}}>
+            <Grid2 item style={{marginTop:"1rem"}}>
                 {getIconForState()}
-            </Grid>
-            <Grid
+            </Grid2>
+            <Grid2
                 item
                 sx={{
                     maxWidth: "100% !important", //Why, MUI? Why?
@@ -165,14 +165,14 @@ const MQTTStatusComponent : React.FunctionComponent<{ status: MQTTStatus | undef
                 }}
             >
                 {getContentForState()}
-            </Grid>
-            <Grid
+            </Grid2>
+            <Grid2
                 item
                 container
                 direction="row"
                 style={{marginTop: "1rem"}}
             >
-                <Grid
+                <Grid2
                     item
                     style={{flexGrow: 1}}
                     p={1}
@@ -188,8 +188,8 @@ const MQTTStatusComponent : React.FunctionComponent<{ status: MQTTStatus | undef
                             {getMessageStats()}
                         </CardContent>
                     </Card>
-                </Grid>
-                <Grid
+                </Grid2>
+                <Grid2
                     item
                     style={{flexGrow: 1}}
                     p={1}
@@ -205,9 +205,9 @@ const MQTTStatusComponent : React.FunctionComponent<{ status: MQTTStatus | undef
                             {getConnectionStats()}
                         </CardContent>
                     </Card>
-                </Grid>
-            </Grid>
-        </Grid>
+                </Grid2>
+            </Grid2>
+        </Grid2>
     );
 };
 
@@ -490,7 +490,7 @@ const MQTTConnectivity = (): React.ReactElement => {
 
     return (
         <PaperContainer>
-            <Grid container direction="row">
+            <Grid2 container direction="row">
                 <Box style={{width: "100%"}}>
                     <DetailPageHeaderRow
                         title="MQTT Connectivity"
@@ -828,8 +828,8 @@ const MQTTConnectivity = (): React.ReactElement => {
 
                     <Divider sx={{mt: 1}} style={{marginBottom: "1rem"}}/>
 
-                    <Grid container>
-                        <Grid item style={{marginLeft: "auto"}}>
+                    <Grid2 container>
+                        <Grid2 item style={{marginLeft: "auto"}}>
                             <LoadingButton
                                 disabled={!configurationModified}
                                 loading={mqttConfigurationUpdating}
@@ -844,10 +844,10 @@ const MQTTConnectivity = (): React.ReactElement => {
                             >
                                 Save configuration
                             </LoadingButton>
-                        </Grid>
-                    </Grid>
+                        </Grid2>
+                    </Grid2>
                 </Box>
-            </Grid>
+            </Grid2>
         </PaperContainer>
     );
 };

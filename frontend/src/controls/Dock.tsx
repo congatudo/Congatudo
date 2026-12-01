@@ -7,7 +7,7 @@ import {
     useRobotStatusQuery
 } from "../api";
 import {useCapabilitiesSupported} from "../CapabilitiesProvider";
-import {Button, Grid, Icon, styled, Typography} from "@mui/material";
+import {Button, Grid2, Icon, styled, Typography} from \"@mui/material\";
 import {
     Villa as DockIcon,
     Water as CleanMopIcon,
@@ -77,10 +77,10 @@ const Dock = (): React.ReactElement => {
         const { value: robotState } = robotStatus;
 
         return (
-            <Grid container direction="row" alignItems="center" spacing={1} pt={1}>
+            <Grid2 container direction="row" alignItems="center" spacing={1} pt={1}>
                 {
                     mopDockCleanTriggerSupported &&
-                    <Grid item xs>
+                    <Grid2 item xs>
                         <Button
                             disabled={feedbackPending || commandIsExecuting || !["idle", "cleaning", "pause"].includes(dockState) || robotState !== "docked" || !mopAttachmentAttached}
                             variant="outlined"
@@ -96,11 +96,11 @@ const Dock = (): React.ReactElement => {
                         >
                             <StyledIcon as={CleanMopIcon} /> { dockState === "cleaning" ? "Stop" : "Clean" }
                         </Button>
-                    </Grid>
+                    </Grid2>
                 }
                 {
                     mopDockDryTriggerSupported &&
-                    <Grid item xs>
+                    <Grid2 item xs>
                         <Button
                             disabled={feedbackPending || commandIsExecuting || !["idle", "drying", "pause"].includes(dockState) || robotState !== "docked" || !mopAttachmentAttached}
                             variant="outlined"
@@ -116,9 +116,9 @@ const Dock = (): React.ReactElement => {
                         >
                             <StyledIcon as={DryMopIcon} /> { dockState === "drying" ? "Stop" : "Dry" }
                         </Button>
-                    </Grid>
+                    </Grid2>
                 }
-            </Grid>
+            </Grid2>
         );
     }, [
         StyledIcon,

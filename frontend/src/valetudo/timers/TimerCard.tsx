@@ -11,10 +11,10 @@ import {
     DialogTitle,
     Divider,
     FormControlLabel,
-    Grid,
+    Grid2,
     IconButton,
     Typography,
-} from "@mui/material";
+} from \"@mui/material\";
 import { Delete as DeleteIcon, Edit as EditIcon, PlayArrow as ExecNowIcon } from "@mui/icons-material";
 import React, { FunctionComponent } from "react";
 import {Timer, TimerProperties, ValetudoTimerActionType} from "../../api";
@@ -81,7 +81,7 @@ const TimerCard: FunctionComponent<TimerCardProps> = ({
 
     const weekdayLabels = React.useMemo(() => {
         return (
-            <Grid
+            <Grid2
                 container
                 direction="row"
                 sx={{
@@ -92,7 +92,7 @@ const TimerCard: FunctionComponent<TimerCardProps> = ({
                     const enabled = timerInLocalTime.dow.includes(day.dow);
 
                     return (
-                        <Grid
+                        <Grid2
                             item
                             key={day.label}
                         >
@@ -104,10 +104,10 @@ const TimerCard: FunctionComponent<TimerCardProps> = ({
                             >
                                 {day.label.toUpperCase().slice(0, 3)}
                             </Typography>
-                        </Grid>
+                        </Grid2>
                     );
                 })}
-            </Grid>
+            </Grid2>
         );
     }, [timerInLocalTime]);
 
@@ -169,13 +169,13 @@ const TimerCard: FunctionComponent<TimerCardProps> = ({
             sx={{boxShadow: 3}}
         >
             <CardContent>
-                <Grid
+                <Grid2
                     container
                     alignItems="center"
                     justifyContent="space-between"
                     sx={{minWidth: "16rem"}}
                 >
-                    <Grid item>
+                    <Grid2 item>
                         <FormControlLabel
                             control={
                                 <Checkbox
@@ -195,8 +195,8 @@ const TimerCard: FunctionComponent<TimerCardProps> = ({
                                 </Typography>
                             }
                         />
-                    </Grid>
-                    <Grid item>
+                    </Grid2>
+                    <Grid2 item>
                         <IconButton
                             onClick={() => {
                                 setDeleteDialogOpen(true);
@@ -221,8 +221,8 @@ const TimerCard: FunctionComponent<TimerCardProps> = ({
                         >
                             <ExecNowIcon />
                         </IconButton>
-                    </Grid>
-                </Grid>
+                    </Grid2>
+                </Grid2>
 
                 <Divider />
                 {weekdayLabels}

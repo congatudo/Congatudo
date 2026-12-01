@@ -1,10 +1,10 @@
 import {
     Fab,
-    Grid,
+    Grid2,
     IconButton,
     Skeleton,
     Typography,
-} from "@mui/material";
+} from \"@mui/material\";
 import AddIcon from "@mui/icons-material/Add";
 import React from "react";
 import {
@@ -80,7 +80,7 @@ const Timers = (): React.ReactElement => {
             };
 
             return (
-                <Grid item key={id}>
+                <Grid2 item key={id}>
                     <TimerCard
                         onDelete={onDelete}
                         onSave={onSave}
@@ -88,7 +88,7 @@ const Timers = (): React.ReactElement => {
                         timerProperties={timerPropertiesData as TimerProperties}
                         timer={timer}
                     />
-                </Grid>
+                </Grid2>
             );
         });
     }, [modifyTimer, deleteTimer, execTimerAction, timerPropertiesData, timerData]);
@@ -115,8 +115,8 @@ const Timers = (): React.ReactElement => {
 
     return (
         <PaperContainer>
-            <Grid container>
-                <Grid item sx={{marginLeft: "auto", height: "4rem"}}>
+            <Grid2 container>
+                <Grid2 item sx={{marginLeft: "auto", height: "4rem"}}>
                     <IconButton
                         onClick={() => {
                             return setHelpDialogOpen(true);
@@ -125,8 +125,8 @@ const Timers = (): React.ReactElement => {
                     >
                         <HelpIcon/>
                     </IconButton>
-                </Grid>
-                <Grid item container spacing={2} sx={{justifyContent: "center"}}>
+                </Grid2>
+                <Grid2 item container spacing={2} sx={{justifyContent: "center"}}>
                     {
                         timerCards && timerCards.length > 0 ?
                             timerCards :
@@ -136,8 +136,8 @@ const Timers = (): React.ReactElement => {
                                 You currently don&apos;t have any timers configured in Congatudo.
                             </Typography>
                     }
-                </Grid>
-            </Grid>
+                </Grid2>
+            </Grid2>
 
             <TimerEditDialog
                 timerInLocalTime={addTimerData}
@@ -151,13 +151,13 @@ const Timers = (): React.ReactElement => {
                     setAddTimerDialogOpen(false);
                 }}
             />
-            <Grid
+            <Grid2
                 container
                 style={{
                     marginTop: "2rem"
                 }}
             >
-                <Grid
+                <Grid2
                     item
                     style={{
                         marginLeft: "auto"
@@ -171,8 +171,8 @@ const Timers = (): React.ReactElement => {
                     >
                         <AddIcon />
                     </Fab>
-                </Grid>
-            </Grid>
+                </Grid2>
+            </Grid2>
             <HelpDialog
                 dialogOpen={helpDialogOpen}
                 setDialogOpen={(open: boolean) => {

@@ -1,11 +1,11 @@
 import {ReactComponent as SplashLogo} from "../assets/icons/congatudo_splash.svg";
-import {CircularProgress, Grid} from "@mui/material";
+import {CircularProgress, Grid2} from \"@mui/material\";
 import React from "react";
 
 const ValetudoSplash = (): React.ReactElement => {
 
     return (
-        <Grid
+        <Grid2
             container
             sx={{
                 width: "90%",
@@ -20,7 +20,7 @@ const ValetudoSplash = (): React.ReactElement => {
             alignItems="center"
             justifyContent="center"
         >
-            <Grid
+            <Grid2
                 item
             >
                 <SplashLogo
@@ -29,14 +29,14 @@ const ValetudoSplash = (): React.ReactElement => {
                         marginLeft: "5%"
                     }}
                 />
-            </Grid>
-            <Grid
+            </Grid2>
+            <Grid2
                 item
                 sx={{marginTop: "3em"}}
             >
                 <CircularProgress/>
-            </Grid>
-        </Grid>
+            </Grid2>
+        </Grid2>
     );
 };
 

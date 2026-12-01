@@ -9,7 +9,7 @@ import {
     Divider,
     FormControl,
     FormControlLabel,
-    Grid,
+    Grid2,
     InputLabel,
     MenuItem,
     Select,
@@ -18,7 +18,7 @@ import {
     ToggleButtonGroup,
     useMediaQuery,
     useTheme,
-} from "@mui/material";
+} from \"@mui/material\";
 import React, { FunctionComponent } from "react";
 import {Timer, TimerProperties, ValetudoTimerActionType, ValetudoTimerPreActionType} from "../../api";
 import { deepCopy } from "../../utils";
@@ -197,11 +197,11 @@ const TimerEditDialog: FunctionComponent<TimerDialogProps> = ({
             </DialogTitle>
             <DialogContent>
                 <Divider textAlign="left" sx={{mb: 1}}>General</Divider>
-                <Grid
+                <Grid2
                     container
                     direction="column"
                 >
-                    <Grid
+                    <Grid2
                         item
                         sx={{paddingLeft: "0.5rem"}}
                     >
@@ -218,9 +218,9 @@ const TimerEditDialog: FunctionComponent<TimerDialogProps> = ({
                             }
                             label="Enabled"
                         />
-                    </Grid>
+                    </Grid2>
 
-                    <Grid
+                    <Grid2
                         item
                         sx={{paddingLeft: "0.5rem", marginTop: "0.5rem"}}
                     >
@@ -239,8 +239,8 @@ const TimerEditDialog: FunctionComponent<TimerDialogProps> = ({
                                 setEditTimer(newTimer);
                             }}
                         />
-                    </Grid>
-                </Grid>
+                    </Grid2>
+                </Grid2>
 
 
                 <Divider textAlign="left" sx={{mt: 1, mb: 1.5}}>Schedule</Divider>

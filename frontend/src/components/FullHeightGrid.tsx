@@ -1,4 +1,4 @@
-import {Grid, styled} from "@mui/material";
+import {Grid2, styled} from \"@mui/material\";
 
 export const FullHeightGrid = styled(Grid)(({ theme }) => {
     return {
